@@ -36,6 +36,7 @@ The most important transformation in this pipeline solves a **granularity mismat
 Because the two tables don't share the same grain, Sports Bar's daily rows cannot be inserted directly into the parent table — they must first be **re-aggregated to monthly grain** to match the parent's structure.
 
 **Example**
+```
 
 Child (Sports Bar) — daily grain:
 | date      | id| sold_quantity |
@@ -47,6 +48,7 @@ Child (Sports Bar) — daily grain:
 Parent (Altikon) — monthly grain, after aggregation:
 | date      | id | sold_quantity |
 | 1-12-2025 | A  | 30            |
+```
 
 **Transformation step:**
 ```
@@ -82,6 +84,7 @@ The dashboard reports on Sports Bar's performance using the Gold-layer data:
 - **Visualization:** Databricks SQL Dashboards
 
 ## Folder Structure
+```
 FMCG/
 ├── data/
 │   ├── 1_parent_company/       # CSVs for Altikon (parent)
@@ -101,6 +104,7 @@ FMCG/
 │   ├── architecture-diagram.png
 │   └── dashboard.png
 ├── README.md
+```
 ##  How to Run
 
 1. New Sports Bar files (e.g. `fact_orders`) arrive in `S3/Landings`
