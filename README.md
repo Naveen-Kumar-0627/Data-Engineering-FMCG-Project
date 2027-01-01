@@ -21,8 +21,8 @@ This project builds a **dedicated data pipeline for one of Altikon's child compa
 
 ### Load Strategy: Batch + Incremental
  
-Historical Load Up to **November 2025**  One-time **batch processing** of all historical Sports Bar data |
-Ongoing Load  **December 2025 onward**  **Incremental load**, using a staging table for `fact_orders` so only newly arrived rows are picked up and processed on each run — not the full dataset |
+Historical Load Up to **November 2025**  - One-time **batch processing** of all historical Sports Bar data |
+Ongoing Load  **December 2025 onward**  - **Incremental load**, using a staging table for `fact_orders` so only newly arrived rows are picked up and processed on each run — not the full dataset |
 
 This keeps the pipeline efficient: instead of re-scanning the entire order history every run, only new incoming records are staged, validated, and pushed through Bronze → Silver → Gold.
 
