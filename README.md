@@ -39,12 +39,14 @@ Because the two tables don't share the same grain, Sports Bar's daily rows canno
 
 Child (Sports Bar) — daily grain:
 | date      | id| sold_quantity |
-| 1-12-2025 | A | 10 |
-| 2-12-2025 | A | 20 |
+| 1-12-2025 | A | 10            |
+| 2-12-2025 | A | 20            |
+
+
 
 Parent (Altikon) — monthly grain, after aggregation:
 | date      | id | sold_quantity |
-| 1-12-2025 | A  | 30 |
+| 1-12-2025 | A  | 30            |
 
 **Transformation step:**
 ```
